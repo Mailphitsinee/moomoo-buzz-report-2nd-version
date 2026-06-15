@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thai Investor Stock Buzz Report — June 9, 2026</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #1a1d27;
+      --card2: #20243a;
+      --border: #2a2d3e;
+      --accent: #4f8ef7;
+      --accent2: #7c5cfc;
+      --green: #22c55e;
+      --red: #ef4444;
+      --yellow: #f59e0b;
+      --orange: #fb923c;
+      --text: #e2e8f0;
+      --muted: #8892a4;
+      --line-green: #00b900;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #1a1d27 0%, #20243a 50%, #1a1d27 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 40px 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .header-left {}
+    .header-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .header-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .header-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .header-right {
+      text-align: right;
+    }
+    .header-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .header-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ── LIVE TICKER BAR ── */
+    .ticker-bar {
+      background: #111420;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 40px;
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .ticker-label { color: var(--muted); font-weight: 500; }
+    .ticker-val { font-weight: 700; color: #fff; }
+    .ticker-chg.up { color: var(--green); }
+    .ticker-chg.down { color: var(--red); }
+    .ticker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 32px 40px 60px; }
+
+    /* ── SECTION ── */
+    .section { margin-bottom: 40px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-number {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; color: #fff;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── CARDS GRID ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .card-ticker {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .card-name {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+    .badge-green { background: rgba(34,197,94,0.15); color: var(--green); }
+    .badge-red { background: rgba(239,68,68,0.15); color: var(--red); }
+    .badge-yellow { background: rgba(245,158,11,0.15); color: var(--yellow); }
+    .badge-blue { background: rgba(79,142,247,0.15); color: var(--accent); }
+    .badge-orange { background: rgba(251,146,60,0.15); color: var(--orange); }
+    .badge-purple { background: rgba(124,92,252,0.15); color: var(--accent2); }
+
+    .card-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .card-change { font-size: 13px; font-weight: 600; }
+    .card-change.up { color: var(--green); }
+    .card-change.down { color: var(--red); }
+    .card-divider { height: 1px; background: var(--border); margin: 12px 0; }
+    .card-meta { font-size: 12px; color: var(--muted); line-height: 1.7; }
+    .card-meta strong { color: var(--text); font-weight: 600; }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { background: #111420; }
+    th {
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--text);
+      border-bottom: 1px solid rgba(42,45,62,0.5);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    td.up { color: var(--green); font-weight: 700; }
+    td.down { color: var(--red); font-weight: 700; }
+    td.ticker-td { font-weight: 800; color: #fff; font-size: 14px; }
+
+    /* ── TIMELINE ── */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+    .timeline-date .today-tag {
+      display: inline-block;
+      background: rgba(34,197,94,0.15);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 3px;
+    }
+    .timeline-content {}
+    .timeline-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .timeline-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ── ALERT BOX ── */
+    .alert-box {
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 14px;
+    }
+    .alert-box.red { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25); }
+    .alert-box.yellow { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.25); }
+    .alert-box.blue { background: rgba(79,142,247,0.08); border: 1px solid rgba(79,142,247,0.25); }
+    .alert-icon { font-size: 18px; flex-shrink: 0; line-height: 1.4; }
+    .alert-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .alert-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .alert-body strong { color: var(--text); }
+
+    /* ── INFO GRID ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .info-tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .info-tile-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .info-tile-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .info-tile-sub { font-size: 12px; color: var(--muted); }
+    .info-tile-sub.up { color: var(--green); }
+    .info-tile-sub.down { color: var(--red); }
+
+    /* ── LINE SECTION ── */
+    .line-header {
+      background: linear-gradient(135deg, rgba(0,185,0,0.12) 0%, rgba(0,185,0,0.04) 100%);
+      border: 1px solid rgba(0,185,0,0.3);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .line-logo {
+      width: 44px; height: 44px;
+      background: var(--line-green);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      color: #fff;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .line-header-text {}
+    .line-header-title { font-size: 17px; font-weight: 700; color: #fff; }
+    .line-header-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .line-subsection { margin-bottom: 24px; }
+    .line-subsection-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--line-green);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(0,185,0,0.2);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-tile {
+      background: rgba(0,185,0,0.06);
+      border: 1px solid rgba(0,185,0,0.2);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .stat-tile-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .stat-tile-val { font-size: 17px; font-weight: 800; color: #fff; }
+    .stat-tile-sub { font-size: 11px; color: var(--line-green); margin-top: 2px; }
+
+    /* ── GAPS WARNING ── */
+    .gaps-box {
+      background: rgba(79,142,247,0.06);
+      border: 1px solid rgba(79,142,247,0.2);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .gaps-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .gaps-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .gaps-list li {
+      font-size: 12px;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+    }
+    .gaps-list li::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: var(--accent);
+    }
+
+    /* ── SOURCES ── */
+    .sources-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .source-pill {
+      display: inline-block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 11px;
+      color: var(--accent);
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .source-pill:hover { background: var(--card2); border-color: var(--accent); }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-left { font-size: 12px; color: var(--muted); }
+    .footer-disclaimer {
+      font-size: 11px;
+      color: rgba(136,146,164,0.6);
+      max-width: 600px;
+      text-align: right;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .header, .footer { padding: 20px; }
+      .container { padding: 20px; }
+      .ticker-bar { padding: 10px 20px; }
+      .header-right { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ HEADER ═══════════════════════ -->
+<div class="header">
+  <div class="header-left">
+    <div class="header-eyebrow">moomoo Thailand · Market Intelligence</div>
+    <div class="header-title">Thai Investor Stock Buzz Report</div>
+    <div class="header-subtitle">Thai retail investor sentiment, trending stocks & market intelligence</div>
+  </div>
+  <div class="header-right">
+    <div class="header-badge">Issue — 2026.06.09</div>
+    <div class="header-meta">
+      Published: Monday, June 9, 2026<br>
+      Period: June 5–9, 2026<br>
+      Data pulled: Intraday (mid-session)
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ LIVE TICKER BAR ═══════════════════════ -->
+<div class="ticker-bar">
+  <div class="ticker-item">
+    <span class="ticker-label">SET Index</span>
+    <span class="ticker-val">1,581.84</span>
+    <span class="ticker-chg up">+20.16 (+1.29%)</span>
+  </div>
+  <div class="ticker-dot"></div>
+  <div class="ticker-item">
+    <span class="ticker-label">SET50</span>
+    <span class="ticker-val">1,018</span>
+    <span class="ticker-chg up">+0.37%</span>
+  </div>
+  <div class="ticker-dot"></div>
+  <div class="ticker-item">
+    <span class="ticker-label">BOT Rate</span>
+    <span class="ticker-val">1.00%</span>
+    <span class="ticker-chg" style="color:var(--muted)">Held Apr 2026</span>
+  </div>
+  <div class="ticker-dot"></div>
+  <div class="ticker-item">
+    <span class="ticker-label">SET 52W Range</span>
+    <span class="ticker-val">1,507 – 1,696</span>
+  </div>
+  <div class="ticker-dot"></div>
+  <div class="ticker-item">
+    <span class="ticker-label">SET 1Y Return</span>
+    <span class="ticker-val ticker-chg up">+39.26%</span>
+  </div>
+  <div class="ticker-dot"></div>
+  <div class="ticker-item">
+    <span class="ticker-label">LY Corp (4689.T)</span>
+    <span class="ticker-val">406.70 JPY</span>
+    <span class="ticker-chg down">-0.32%</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MAIN CONTENT ═══════════════════════ -->
+<div class="container">
+
+  <!-- ── SECTION 1: INDEX OVERVIEW ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <div class="section-title">SET Index — Today's Overview (June 9, 2026)</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="info-grid" style="margin-bottom:16px;">
+      <div class="info-tile">
+        <div class="info-tile-label">SET Index (Live)</div>
+        <div class="info-tile-val">1,581.84</div>
+        <div class="info-tile-sub up">+20.16 pts (+1.29%) mid-session</div>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile-label">SET50 (TradingEcon.)</div>
+        <div class="info-tile-val">1,018</div>
+        <div class="info-tile-sub up">+0.37%</div>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile-label">Analyst Range Forecast</div>
+        <div class="info-tile-val">1,550–1,580</div>
+        <div class="info-tile-sub" style="color:var(--muted)">Sideways call (June 9)</div>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile-label">Previous Close (Jun 5)</div>
+        <div class="info-tile-val">1,594.79</div>
+        <div class="info-tile-sub up">+6.73 (+0.42%)</div>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile-label">52-Week Low</div>
+        <div class="info-tile-val">1,507.22</div>
+        <div class="info-tile-sub" style="color:var(--muted)">Recent trough</div>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile-label">52-Week High</div>
+        <div class="info-tile-val">1,695.99</div>
+        <div class="info-tile-sub" style="color:var(--muted)">Room to recover</div>
+      </div>
+    </div>
+
+    <div class="alert-box yellow">
+      <div class="alert-icon">⚠️</div>
+      <div>
+        <div class="alert-title">Market Status Note</div>
+        <div class="alert-body">SET data pulled mid-session on June 9. Final closing price not yet available. Reuters (3:49 AM UTC) showed +0.70%; Yahoo Finance (12:30 PM GMT+7) showed +1.29%. <strong>Verify at close before publishing.</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: WEEKLY RECAP ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <div class="section-title">Weekly Market Recap (June 2–9, 2026)</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Market Direction</th>
+            <th>Key Event / Analyst Comment</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Jun 2</strong></td>
+            <td class="up">▲ +1.26%&nbsp; 1,588.06</td>
+            <td>Thai stocks positive; <strong>Banks + Construction</strong> sectors highlighted. Vol: 93,010M THB. Analyst: กิจพณ ไพรไพศาลกิจ (UOB Kay Hian)</td>
+            <td><a href="https://today.line.me/th/v3/article/YaKEJG8" style="color:var(--accent);text-decoration:none;font-size:11px;">StockRadars / LINE TODAY</a></td>
+          </tr>
+          <tr>
+            <td><strong>Jun 3</strong></td>
+            <td style="color:var(--muted)">— Closed</td>
+            <td>Thai market holiday — no trading</td>
+            <td>SET Calendar</td>
+          </tr>
+          <tr>
+            <td><strong>Jun 4</strong></td>
+            <td class="up">▲ Broke 1,600</td>
+            <td>SET pushed through 1,600 intraday (high: 1,607.25) — analysts flagged "sector rotation into growth plays"</td>
+            <td><a href="https://www.youtube.com/watch?v=zioBFK3RjMQ" style="color:var(--accent);text-decoration:none;font-size:11px;">TNN ชั่วโมงทำเงิน</a></td>
+          </tr>
+          <tr>
+            <td><strong>Jun 5</strong></td>
+            <td class="down">▼ Pulled back</td>
+            <td><strong>AI stocks</strong> faced selling pressure → SET fell. Analyst วทัญ จิตต์สมนึก (Pi Securities): "dip is an accumulation opportunity"</td>
+            <td><a href="https://www.youtube.com/watch?v=FFUAYFrCHqs" style="color:var(--accent);text-decoration:none;font-size:11px;">TNN Jun 5</a></td>
+          </tr>
+          <tr>
+            <td><strong>Jun 6</strong></td>
+            <td style="color:var(--muted)">Weekend</td>
+            <td>Pantip "บ้าบอคอหุ้น" thread: <strong>TRUE</strong> CEO ("คุณซิกเว่") disclosed buying additional <strong>600,000 TRUE shares</strong></td>
+            <td><a href="https://pantip.com/topic/44116331" style="color:var(--accent);text-decoration:none;font-size:11px;">Pantip</a></td>
+          </tr>
+          <tr>
+            <td><strong>Jun 7</strong></td>
+            <td style="color:var(--muted)">Weekend</td>
+            <td>YouTube analysis debate: "SET recovery — real buying or just a rebound?" Retail investor sentiment divided</td>
+            <td><a href="https://www.youtube.com/watch?v=rAWjKupvZEY" style="color:var(--accent);text-decoration:none;font-size:11px;">YouTube (Jun 7)</a></td>
+          </tr>
+          <tr>
+            <td><strong>Jun 8</strong></td>
+            <td class="down">▼ Fell w/ region</td>
+            <td>Thai stocks dropped in line with Asian regional decline. <strong>AOT: -2.73%</strong> (biggest SET50 loser). Analyst เทิดศักดิ์ ทวีธีระธรรม (Asia Plus): rotate to "safe haven" stocks</td>
+            <td><a href="https://www.youtube.com/watch?v=F9mwpqPXsWg" style="color:var(--accent);text-decoration:none;font-size:11px;">TNN Jun 8</a></td>
+          </tr>
+          <tr>
+            <td><strong>Jun 9</strong><br><span class="badge badge-green" style="font-size:10px;">TODAY</span></td>
+            <td class="up">▲ +1.29% (mid-sess.)</td>
+            <td>Recovery underway, above analyst's 1,550–1,580 forecast range. 3rd Annual Thailand Investors Forum held today in Bangkok.</td>
+            <td><a href="https://www.reuters.com/markets/quote/.SETI" style="color:var(--accent);text-decoration:none;font-size:11px;">Reuters Live</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: MOST DISCUSSED STOCKS ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <div class="section-title">Most Active / Discussed Stocks This Week</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-ticker">ADVANC</div><div class="card-name">Advanced Info Service</div></div>
+          <span class="badge badge-green">Bullish</span>
+        </div>
+        <div class="card-price">364.00 THB</div>
+        <div class="card-change up">+11.00 (+3.12%) — Jun 2</div>
+        <div class="card-divider"></div>
+        <div class="card-meta">
+          <strong>Why buzzing:</strong> Telecom/AI infrastructure play; highest by trading value Jun 2. Highlighted in BLS 2026 picks (WHAUP, GULF, <strong>ADVANC</strong>, GUNKUL). AI theme beneficiary.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-ticker">TRUE</div><div class="card-name">True Corporation</div></div>
+          <span class="badge badge-green">Bullish</span>
+        </div>
+        <div class="card-price">14.00 THB</div>
+        <div class="card-change up">+0.20 (+1.45%) — Jun 2</div>
+        <div class="card-divider"></div>
+        <div class="card-meta">
+          <strong>Why buzzing:</strong> CEO ("คุณซิกเว่") disclosed buying an additional <strong>600,000 shares</strong> — discussed on Pantip (Jun 6). Second-highest by trading value Jun 2.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-ticker">PTTEP</div><div class="card-name">PTT Exploration &amp; Production</div></div>
+          <span class="badge badge-yellow">Mixed</span>
+        </div>
+        <div class="card-price">143.00 THB</div>
+        <div class="card-change up">+1.50 (+1.06%) — Jun 2</div>
+        <div class="card-divider"></div>
+        <div class="card-meta">
+          <strong>Why buzzing:</strong> Resources sector led trading value (22,433M THB on Jun 2). Energy/oil play amid Middle East monitoring.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-ticker">AOT</div><div class="card-name">Airports of Thailand</div></div>
+          <span class="badge badge-red">Bearish</span>
+        </div>
+        <div class="card-price">— (Jun 9)</div>
+        <div class="card-change down">-2.73% — Jun 8 (Biggest SET50 loser)</div>
+        <div class="card-divider"></div>
+        <div class="card-meta">
+          <strong>Why buzzing:</strong> Largest single-day laggard in SET50 on June 8. Short-selling data tracked. Tourist/travel sector sensitive to global risk-off mood.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-ticker">AMATA</div><div class="card-name">Amata Corporation</div></div>
+          <span class="badge badge-green">Bullish</span>
+        </div>
+        <div class="card-price">TP: 23.50 THB</div>
+        <div class="card-change up">BUY — Kasikorn Securities</div>
+        <div class="card-divider"></div>
+        <div class="card-meta">
+          <strong>Why buzzing:</strong> PBV 0.7x, dividend yield <strong>6.6%</strong>, backlog ~25B THB. Industrial estate play on FDI into Thailand. Featured in Kasikorn Securities Top Picks.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-ticker">KTB</div><div class="card-name">Krung Thai Bank</div></div>
+          <span class="badge badge-yellow">Mixed</span>
+        </div>
+        <div class="card-price">35.00 THB</div>
+        <div class="card-change down">-0.71% (recent)</div>
+        <div class="card-divider"></div>
+        <div class="card-meta">
+          <strong>Why buzzing:</strong> Banks sector most active subsector Jun 2 (15,535M THB). BOT rate cut to 1.00% → banking sector re-rating thesis. Appeared in Investing.com most-active list.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-ticker">TRC</div><div class="card-name">TRC Construction</div></div>
+          <span class="badge badge-red">Alert</span>
+        </div>
+        <div class="card-price">⚠️ Under Surveillance</div>
+        <div class="card-change down">Negative shareholders' equity Q1/2026</div>
+        <div class="card-divider"></div>
+        <div class="card-meta">
+          <strong>Why buzzing:</strong> SET officially flagged TRC on June 5, 2026 for negative shareholders' equity in Q1/2026 Financial Statement. Regulatory concern.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-ticker">GULF / GUNKUL</div><div class="card-name">Gulf Energy / Gunkul Engineering</div></div>
+          <span class="badge badge-blue">Watch</span>
+        </div>
+        <div class="card-price">—</div>
+        <div class="card-change" style="color:var(--accent)">BLS 2026 Picks</div>
+        <div class="card-divider"></div>
+        <div class="card-meta">
+          <strong>Why buzzing:</strong> Both in Bualuang Securities 2026 stock picks (energy/utilities theme). Utilities sector was one of the key drivers of last week's +1.6% market gain.
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:16px;">
+      <div class="alert-box blue">
+        <div class="alert-icon">📊</div>
+        <div>
+          <div class="alert-title">Top Sectors by Trading Value — June 2, 2026 (confirmed data)</div>
+          <div class="alert-body">
+            <strong>1. Resources:</strong> 22,433.97M THB (+1.66%) &nbsp;|&nbsp;
+            <strong>2. Technology:</strong> 21,376.41M THB (+1.37%) &nbsp;|&nbsp;
+            <strong>3. Financials:</strong> 18,401.27M THB (+1.57%) &nbsp;|&nbsp;
+            <strong>Banking subsector:</strong> 15,535.05M THB (+1.88%)
+            <br>Source: <a href="https://today.line.me/th/v3/article/YaKEJG8" style="color:var(--accent);">StockRadars / LINE TODAY</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4: ALERTS ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <div class="section-title">Alerts &amp; Important News</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="alert-box red">
+      <div class="alert-icon">🚨</div>
+      <div>
+        <div class="alert-title">SET Market Surveillance — TRC (June 5, 2026)</div>
+        <div class="alert-body">SET officially placed <strong>TRC</strong> on the surveillance list after the company reported <strong>negative shareholders' equity in Q1/2026</strong> financial statements. Source: <a href="https://www.set.or.th/en/home" style="color:var(--accent);">SET.or.th</a></div>
+      </div>
+    </div>
+
+    <div class="alert-box red">
+      <div class="alert-icon">🚨</div>
+      <div>
+        <div class="alert-title">SET Market Surveillance — DELTA01P2608A (June 5, 2026)</div>
+        <div class="alert-body">DW warrant <strong>DELTA01P2608A</strong> also triggered SET Market Surveillance Measures on June 5, 2026. Source: <a href="https://www.set.or.th/en/home" style="color:var(--accent);">SET.or.th</a></div>
+      </div>
+    </div>
+
+    <div class="alert-box red">
+      <div class="alert-icon">⛔</div>
+      <div>
+        <div class="alert-title">SEC Thailand: Fake LINE OpenChat Investment Groups (Ongoing)</div>
+        <div class="alert-body">
+          SEC Thailand has officially warned that the following groups are <strong>NOT licensed or regulated</strong> by SEC and are impersonating legitimate brokers:<br><br>
+          <strong>— Line OpenChat: "คลับหุ้น CDC"</strong><br>
+          <strong>— Line: "Community Investor Group"</strong><br>
+          <strong>— Line claiming to be "SET Thailand"</strong><br>
+          <strong>— Line claiming to be "โบรกเกอร์ชาญชัย"</strong><br><br>
+          These groups are fraudulent. Do NOT follow their stock calls or send money.
+          Source: <a href="https://market.sec.or.th/public/idisc/en/Viewmore/invalert-head?PublicFlag=Y" style="color:var(--accent);">SEC Thailand Investor Alert</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-box yellow">
+      <div class="alert-icon">📉</div>
+      <div>
+        <div class="alert-title">Historical Alert: Circuit Breaker — March 5, 2026</div>
+        <div class="alert-body">For context: SET triggered a <strong>Level 1 Circuit Breaker</strong> on March 5, 2026, after the index plummeted <strong>8%</strong> and closed at 1,384.61 (-5.58%) amid war fears. The index has since recovered ~+14% to current levels (~1,580). Source: <a href="https://www.facebook.com/nbtworld/videos/set-index-plummets-8-triggering-circuit-breaker/1461275028938937" style="color:var(--yellow);">NBT World</a></div>
+      </div>
+    </div>
+
+    <div class="alert-box blue">
+      <div class="alert-icon">🏦</div>
+      <div>
+        <div class="alert-title">BOT Rate Cut Impact — Analysts Upgrade SET Target</div>
+        <div class="alert-body">
+          Bank of Thailand cut policy rate to <strong>1.00%</strong> (25 bps cut) — lowest in nearly 4 years.<br>
+          <strong>Koraphat Vorachet (KSS):</strong> Upgraded SET target by +60 pts (rate cut) + +80 pts (EPS upgrade from 90 → 95 THB).<br>
+          <strong>InnovestX Securities:</strong> Another cut possible in August 2026 → rate could reach 0.75% by year-end.<br>
+          Sub-potential GDP growth (~1.5%) + negative inflation = space for further easing.
+          Source: <a href="https://www.bangkokpost.com/business/investment/3206043/analysts-see-buoyant-set-following-rate-cut" style="color:var(--accent);">Bangkok Post</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-box blue">
+      <div class="alert-icon">🌍</div>
+      <div>
+        <div class="alert-title">Middle East Situation — Key Risk for Week Jun 8–12</div>
+        <div class="alert-body">Kasikorn Bank's official weekly outlook for <strong>June 8–12, 2026</strong> specifically flagged the Middle East situation as the key external risk to monitor for Thai stocks. Full analysis on <a href="https://pantip.com/topic/44117764" style="color:var(--accent);">Pantip</a> — <em>note: article body was not publicly accessible at time of data pull.</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 5: MACRO + UPCOMING EVENTS ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">5</div>
+      <div class="section-title">Macro Context &amp; Upcoming Events</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="cards-grid" style="margin-bottom:24px;">
+      <div class="card">
+        <div class="card-header"><div class="card-ticker" style="font-size:14px;">BOT Policy Rate</div></div>
+        <div class="card-price">1.00%</div>
+        <div class="card-meta" style="margin-top:6px;">Cut to 4-year low in 2026. April MPC: <strong>held</strong>. Room for further cut in August (InnovestX).</div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-ticker" style="font-size:14px;">Thailand GDP 2026</div></div>
+        <div class="card-price">~1.5%</div>
+        <div class="card-meta" style="margin-top:6px;">Sub-potential growth. Weak purchasing power + trade uncertainty. Negative inflation environment.</div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-ticker" style="font-size:14px;">SET 1-Year Gain</div></div>
+        <div class="card-price">+39.26%</div>
+        <div class="card-meta" style="margin-top:6px;">Driven by: election clarity (Feb 8 Bhumjaithai win), BOT rate cuts, post-circuit-breaker recovery rally.</div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-ticker" style="font-size:14px;">US Market Trend</div></div>
+        <div class="card-price">+9 Weeks</div>
+        <div class="card-meta" style="margin-top:6px;">S&amp;P 500 up 9 consecutive weeks (AI infrastructure + Q1/2026 EPS +28.6% YoY). Positive spillover to SET.</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Event</th>
+            <th>Significance for Thai Investors</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:var(--green);">Jun 9, 2026 — TODAY</strong></td>
+            <td>3rd Annual Thailand Investors Forum — Bangkok</td>
+            <td>Institutional + private wealth gathering; macro, FX, portfolio topics. Could shape near-term institutional flows. <a href="https://www.marketsgroup.org/forums/thailand-investors-forum" style="color:var(--accent);font-size:11px;">→ Link</a></td>
+          </tr>
+          <tr>
+            <td><strong>Jun 24, 2026</strong></td>
+            <td>BOT Monetary Policy Committee (MPC) — Rate Decision</td>
+            <td>3rd MPC of 2026. Market watching if BOT holds at 1.00% or cuts again. A cut could trigger another SET re-rating rally. <a href="https://www.bot.or.th/en/our-roles/monetary-policy/mpc-meeting.html" style="color:var(--accent);font-size:11px;">→ BOT</a></td>
+          </tr>
+          <tr>
+            <td><strong>Jul 8, 2026</strong></td>
+            <td>BOT MPC Minutes Published + Q2 Monetary Policy Report</td>
+            <td>Policy guidance and BOT economic outlook — key input for second-half investment strategy.</td>
+          </tr>
+          <tr>
+            <td><strong>Jul 15, 2026</strong></td>
+            <td>BOT Monetary Policy Forum (Analyst Briefing)</td>
+            <td>BOT presents to analysts with slides — directly impacts market expectations and broker research.</td>
+          </tr>
+          <tr>
+            <td><strong>Aug 4, 2026</strong></td>
+            <td>LY Corporation (4689.T) Quarterly Earnings</td>
+            <td>Parent company of LINE app + LINE BK JV. Results signal health of LINE ecosystem in Thailand / Asia. <a href="https://finance.yahoo.com/quote/4689.T" style="color:var(--accent);font-size:11px;">→ Yahoo Finance</a></td>
+          </tr>
+          <tr>
+            <td><strong>Aug 26, 2026</strong></td>
+            <td>BOT MPC Rate Decision — 4th Meeting</td>
+            <td>Potential cut to 0.75% (InnovestX forecast). If confirmed, significant bullish catalyst for equities and property sector.</td>
+          </tr>
+          <tr>
+            <td><strong>Oct 12–18, 2026</strong></td>
+            <td>IMF / World Bank Annual Meetings — Bangkok</td>
+            <td>Thailand hosts global financial leadership. Major reputational event; expected to attract foreign capital attention. <a href="https://www.am2026thailand.go.th" style="color:var(--accent);font-size:11px;">→ am2026thailand.go.th</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- ── SECTION 6: LINE — DEDICATED SECTION ── -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number" style="background:linear-gradient(135deg,#00b900,#007700);">L</div>
+      <div class="section-title">LINE — Dedicated Section</div>
+      <div class="section-line" style="background:rgba(0,185,0,0.3);"></div>
+    </div>
+
+    <div class="line-header">
+      <div class="line-logo">L</div>
+      <div class="line-header-text">
+        <div class="line-header-title">LINE Ecosystem in the Thai Investment World</div>
+        <div class="line-header-sub">Covers: LINE BK (financial product) · LY Corporation (stock 4689.T) · LINE as an investor information platform</div>
+      </div>
+    </div>
+
+    <!-- LINE BK -->
+    <div class="line-subsection">
+      <div class="line-subsection-title">A · LINE BK — 2026 Business Update (Confirmed Official Data)</div>
+
+      <div style="margin-bottom:12px;">
+        <div class="alert-body" style="font-size:12px;color:var(--muted);background:rgba(0,185,0,0.04);border:1px solid rgba(0,185,0,0.15);border-radius:8px;padding:10px 14px;margin-bottom:14px;">
+          <strong style="color:var(--text);">What is LINE BK?</strong> A joint venture between <strong style="color:var(--text);">KASIKORNBANK</strong> (via KASIKORN Vision subsidiary) and <strong style="color:var(--text);">LINE Financial Asia</strong> (subsidiary of LY Corporation). Thailand's first "social banking" platform — banking, lending, and insurance brokerage inside the LINE app. <em>LINE BK is NOT a listed stock on SET.</em>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-tile">
+          <div class="stat-tile-label">Total Customers (2025)</div>
+          <div class="stat-tile-val">8.4M</div>
+          <div class="stat-tile-sub">+14% Year-on-Year</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-label">Loan Customers</div>
+          <div class="stat-tile-val">~900K</div>
+          <div class="stat-tile-sub">+20% Year-on-Year</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-label">Outstanding Loans</div>
+          <div class="stat-tile-val">&gt;27B THB</div>
+          <div class="stat-tile-sub">Healthy portfolio quality</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-label">Revenue Growth</div>
+          <div class="stat-tile-val">+35%</div>
+          <div class="stat-tile-sub">YoY increase</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-label">Insurance AFYP</div>
+          <div class="stat-tile-val">+30%</div>
+          <div class="stat-tile-sub">Growth</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-label">Net Profit</div>
+          <div class="stat-tile-val">✓ Achieved</div>
+          <div class="stat-tile-sub">NPL target ≤3%</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>2026 Strategy Pillar</th>
+              <th>Details</th>
+              <th>Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Banking</strong></td>
+              <td>Enhanced personal finance management features; safer/easier transactions within LINE</td>
+              <td>Deepen daily engagement</td>
+            </tr>
+            <tr>
+              <td><strong>Lending</strong></td>
+              <td>New partnerships: <strong>Lalamove, Rabbit Care, LINE MAN Wongnai</strong>; improved AI credit scoring; BOT Responsible Lending compliance</td>
+              <td><span class="up">+20–30% loan growth</span></td>
+            </tr>
+            <tr>
+              <td><strong>Insurance Brokerage</strong></td>
+              <td>New 2026 products; tagline: "Easy to buy, light to pay, all done within LINE"</td>
+              <td>Expand product portfolio</td>
+            </tr>
+            <tr>
+              <td><strong>Customer Growth</strong></td>
+              <td>Leveraging LINE ecosystem + KASIKORNBANK risk management + AI/data</td>
+              <td><span class="up">+10–15% annually</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:12px;font-size:12px;color:var(--muted);padding-left:4px;">
+        CEO: <strong style="color:var(--text);">Tana Pothikamjorn</strong> — "LINE BK is committed to developing financial services that support Thai customers as an 'Everyday Financial Partner.'"<br>
+        Macro headwind: Thailand GDP 2026 ~1.5% growth; weak purchasing power; trade uncertainty.<br>
+        Source: <a href="https://www.linebk.com/en/news/detail/line-bk-advances-its-2026-business-plan-reinforcing-its-role-as-an-everyday-financial-partner-helping-customers-manage-everyday-finances-with-greater-ease-and-confidence" style="color:var(--line-green);">LINE BK Official Press Release</a>
+      </div>
+    </div>
+
+    <!-- LY CORP STOCK -->
+    <div class="line-subsection">
+      <div class="line-subsection-title">B · LY Corporation (4689.T) — LINE Parent Stock on Tokyo Stock Exchange</div>
+
+      <div class="cards-grid" style="margin-bottom:16px;">
+        <div class="card" style="border-color:rgba(0,185,0,0.25);">
+          <div class="card-header">
+            <div><div class="card-ticker">4689.T</div><div class="card-name">LY Corporation — Tokyo SE</div></div>
+            <span class="badge badge-green">Active</span>
+          </div>
+          <div class="card-price">406.70 JPY</div>
+          <div class="card-change down">-1.30 (-0.32%) — Jun 8, 2026</div>
+          <div class="card-divider"></div>
+          <div class="card-meta">
+            <strong>52-Week Low:</strong> 365.10 JPY (Feb 24, 2026)<br>
+            <strong>Market Cap:</strong> ~2.798T JPY<br>
+            <strong>Next Earnings:</strong> August 4, 2026<br>
+            <strong>Avg. Analyst TP:</strong> 450 JPY (+10.65% upside) — 3 analysts
+          </div>
+        </div>
+
+        <div class="card" style="border-color:rgba(0,185,0,0.25);">
+          <div class="card-header">
+            <div><div class="card-ticker" style="font-size:14px;">Key News</div><div class="card-name">May 27, 2026</div></div>
+            <span class="badge badge-orange">Material</span>
+          </div>
+          <div class="card-price" style="font-size:15px;">LINE MAN Stake ↑61%</div>
+          <div class="card-change up">Cleared by regulators</div>
+          <div class="card-divider"></div>
+          <div class="card-meta">
+            LY Corporation was <strong>cleared to raise its stake in LINE MAN</strong> (Thailand's major food delivery + services platform) to nearly <strong>61%</strong>. Direct relevance: LINE MAN is a key lending partner for LINE BK. Increases LINE's Thailand footprint.
+            <br><a href="https://www.marketwatch.com/investing/stock/4689?countrycode=jp" style="color:var(--line-green);font-size:11px;">Source: MarketWatch</a>
+          </div>
+        </div>
+
+        <div class="card" style="border-color:rgba(0,185,0,0.25);">
+          <div class="card-header">
+            <div><div class="card-ticker" style="font-size:14px;">Business</div><div class="card-name">LY Corp Overview</div></div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;margin-top:4px;">
+            Formerly <strong style="color:var(--text);">Z Holdings</strong>, renamed LY Corporation in Oct 2023.<br>
+            Operates: <strong style="color:var(--text);">LINE app</strong>, Yahoo! JAPAN, PayPay (Japan's largest QR payment).<br>
+            Subsidiary of <strong style="color:var(--text);">A Holdings Corporation</strong> (SoftBank-related).<br>
+            Fiscal year ends: March 31.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LINE AS PLATFORM -->
+    <div class="line-subsection">
+      <div class="line-subsection-title">C · LINE as an Investor Information Platform in Thailand</div>
+
+      <div class="alert-box" style="background:rgba(0,185,0,0.06);border:1px solid rgba(0,185,0,0.2);margin-bottom:12px;">
+        <div class="alert-icon">📱</div>
+        <div>
+          <div class="alert-title">How Thai Investors Use LINE Daily</div>
+          <div class="alert-body">
+            <strong>LINE TODAY</strong> — major news aggregation layer within LINE app; finance publishers like StockRadars post daily market close reports to millions of Thai users (confirmed: June 2 data published via LINE TODAY).<br><br>
+            <strong>LINE OpenChat</strong> — popular among Thai retail investors for real-time stock discussion groups. Stocks are shared, debated, and "tip lines" circulate here. Private/invite-only; content not publicly accessible.<br><br>
+            <strong style="color:var(--red);">⚠️ SEC Warning:</strong> Multiple fake LINE OpenChat groups are impersonating licensed brokers. Always verify broker credentials on SEC Thailand's official portal before following any investment calls from LINE groups.
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>LINE Channel</th>
+              <th>Usage among Thai Investors</th>
+              <th>Caution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LINE TODAY</strong></td>
+              <td>News aggregator: finance, stock reports, market close data. StockRadars, SET Navigator, and others publish here daily.</td>
+              <td>Legitimate media; vet individual publishers</td>
+            </tr>
+            <tr>
+              <td><strong>LINE OpenChat (public)</strong></td>
+              <td>Open investment discussion groups; trend-surfacing for retail sentiment. High engagement around trending stocks.</td>
+              <td><span class="down">SEC warns of fraudulent groups — verify!</span></td>
+            </tr>
+            <tr>
+              <td><strong>LINE OpenChat (private)</strong></td>
+              <td>Invite-only groups run by influencers, brokerages, communities. Primary channel for Thai retail "signals."</td>
+              <td>Not publicly accessible; content unverifiable</td>
+            </tr>
+            <tr>
+              <td><strong>LINE Official Accounts</strong></td>
+              <td>Brokerages (e.g., Kasikorn Securities, Bualuang) push research, alerts, and morning briefs via LINE OA.</td>
+              <td>Check official LINE OA verified badge</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 7: GAPS & LIMITATIONS ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number" style="background:#374151;">!</div>
+      <div class="section-title">Data Gaps &amp; Limitations</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="gaps-box">
+      <div class="gaps-title">What Could Not Be Confirmed at Time of Data Pull</div>
+      <ul class="gaps-list">
+        <li><strong>Pantip post body (Jun 8–12 Kasikorn Bank outlook):</strong> Headline confirmed, full body text not accessible. Full Middle East risk details unavailable.</li>
+        <li><strong>Top-30 short-sell list (Jun 8):</strong> Kaohoon International Facebook post confirmed, but content restricted. Exact list not retrieved.</li>
+        <li><strong>LINE OpenChat discussions:</strong> Private group content is inaccessible publicly. Specific stocks being discussed inside groups are unknown.</li>
+        <li><strong>moneyandbanking.co.th Jun 9 article:</strong> Confirmed by headline/snippet; full text timed out. Analyst names and exact targets not retrieved.</li>
+        <li><strong>SET closing price June 9:</strong> Data pulled mid-session (~12:30 PM). Final close may differ from values shown.</li>
+        <li><strong>KBANK (KasikornBank) stock price today:</strong> Not confirmed with specific intraday price for June 9.</li>
+        <li><strong>LINE Corporation is NOT listed on SET:</strong> Thai investors cannot buy LINE/LY Corp on SET; must use Tokyo SE (4689.T) or via DR (Depositary Receipt) if available.</li>
+        <li><strong>TRUE CEO detail:</strong> "คุณซิกเว่" referenced in Pantip thread — full name/context unconfirmed from official filings. Verify against Form 59 disclosure.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── SOURCES ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number" style="background:#374151;">S</div>
+      <div class="section-title">Sources</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="sources-grid">
+      <a class="source-pill" href="https://www.reuters.com/markets/quote/.SETI" target="_blank">Reuters — SETI Live</a>
+      <a class="source-pill" href="https://finance.yahoo.com/quote/%5ESET.BK" target="_blank">Yahoo Finance — SET</a>
+      <a class="source-pill" href="https://tradingeconomics.com/thailand/stock-market" target="_blank">TradingEconomics — SET50</a>
+      <a class="source-pill" href="https://www.investing.com/indices/thailand-set-historical-data" target="_blank">Investing.com — SET Historical</a>
+      <a class="source-pill" href="https://www.set.or.th/en/home" target="_blank">SET.or.th — Official</a>
+      <a class="source-pill" href="https://moneyandbanking.co.th/en/2026/249006" target="_blank">M&amp;B — Jun 9 Outlook</a>
+      <a class="source-pill" href="https://moneyandbanking.co.th/en/2026/248823" target="_blank">M&amp;B — Jun 8 Globlex</a>
+      <a class="source-pill" href="https://www.bangkokpost.com/business/investment/3206043/analysts-see-buoyant-set-following-rate-cut" target="_blank">Bangkok Post — Rate Cut</a>
+      <a class="source-pill" href="https://today.line.me/th/v3/article/YaKEJG8" target="_blank">StockRadars / LINE TODAY</a>
+      <a class="source-pill" href="https://pantip.com/topic/44116331" target="_blank">Pantip — บ้าบอคอหุ้น Jun 6</a>
+      <a class="source-pill" href="https://pantip.com/topic/44117764" target="_blank">Pantip — KBank Jun 8–12</a>
+      <a class="source-pill" href="https://www.youtube.com/watch?v=TZxMF46mMfU" target="_blank">TNN — Jun 2</a>
+      <a class="source-pill" href="https://www.youtube.com/watch?v=FFUAYFrCHqs" target="_blank">TNN — Jun 5</a>
+      <a class="source-pill" href="https://www.youtube.com/watch?v=F9mwpqPXsWg" target="_blank">TNN — Jun 8</a>
+      <a class="source-pill" href="https://www.youtube.com/watch?v=rAWjKupvZEY" target="_blank">YouTube — Jun 7 Analysis</a>
+      <a class="source-pill" href="https://www.linebk.com/en/news/detail/line-bk-advances-its-2026-business-plan-reinforcing-its-role-as-an-everyday-financial-partner-helping-customers-manage-everyday-finances-with-greater-ease-and-confidence" target="_blank">LINE BK — 2026 Business Plan</a>
+      <a class="source-pill" href="https://www.reuters.com/markets/companies/4689.T" target="_blank">Reuters — LY Corp 4689.T</a>
+      <a class="source-pill" href="https://finance.yahoo.com/quote/4689.T" target="_blank">Yahoo Finance — LY Corp</a>
+      <a class="source-pill" href="https://www.marketwatch.com/investing/stock/4689?countrycode=jp" target="_blank">MarketWatch — LY Corp</a>
+      <a class="source-pill" href="https://market.sec.or.th/public/idisc/en/Viewmore/invalert-head?PublicFlag=Y" target="_blank">SEC Thailand — Investor Alert</a>
+      <a class="source-pill" href="https://www.bot.or.th/en/our-roles/monetary-policy/mpc-meeting.html" target="_blank">BOT — MPC Schedule</a>
+      <a class="source-pill" href="https://www.marketsgroup.org/forums/thailand-investors-forum" target="_blank">Thailand Investors Forum</a>
+      <a class="source-pill" href="https://www.bloomberg.com/news/articles/2026-02-08/clear-thai-election-victory-to-give-investors-policy-continuity" target="_blank">Bloomberg — Election Rally</a>
+      <a class="source-pill" href="https://www.kasikornsecurities.com/en/research/thai-stocks/strategy/research-20260106-913" target="_blank">Kasikorn Securities — AMATA</a>
+      <a class="source-pill" href="https://www.setinvestnow.com/th/knowledge/article/760-investhow-investment-outlook-bls-2026-2" target="_blank">SET InvestNow — BLS 2026 Picks</a>
+      <a class="source-pill" href="https://www.am2026thailand.go.th" target="_blank">IMF/WB 2026 — Bangkok</a>
+      <a class="source-pill" href="https://www.finnomena.com/andrewstotz/all-weather-strategy-jun-2026" target="_blank">Finnomena — Jun Strategy</a>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<div class="footer">
+  <div class="footer-left">
+    <strong style="color:#fff;">moomoo Thailand</strong> · Market Intelligence<br>
+    Report Date: June 9, 2026 · Data pull: mid-session
+  </div>
+  <div class="footer-disclaimer">
+    This report is for internal strategy and content planning purposes only. All data sourced from public platforms. Prices and market data may not reflect final closing values. Not investment advice. Verify all figures before publishing externally.
+  </div>
+</div>
+
+</body>
+</html>
